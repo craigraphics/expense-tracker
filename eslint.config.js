@@ -34,4 +34,13 @@ export default defineConfig([
     files: ['src/firestoreWrites.ts', 'src/utils/migrateData.ts'],
     rules: { 'no-restricted-imports': 'off' },
   },
+  {
+    files: ['api/**/*.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ])

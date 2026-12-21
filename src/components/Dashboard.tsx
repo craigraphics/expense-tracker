@@ -7,8 +7,13 @@ import {
   type PeriodData, type Expense,
   VALIDATION,
   getPeriodId, getPreviousPeriodId, getNextPeriodId,
-  getYearFromPeriodId, formatPeriodDisplay, formatPeriodWithYear, newExpenseId,
+  getYearFromPeriodId, formatPeriodDisplay, formatPeriodWithYear,
 } from '../types';
+import {
+  buildNewExpense,
+  computePeriodSummary,
+  validateExpenseInput,
+} from '../domain/periods';
 import { ConfirmDialog } from './ConfirmDialog';
 import { NewPeriodDialog } from './NewPeriodDialog';
 import { AppHeader, type View } from './AppHeader';
@@ -100,13 +105,8 @@ export const Dashboard: React.FC = () => {
   };
 
   const validate = (draft: ExpenseDraft): string | null => {
-    if (!draft.desc.trim()) return 'Add a description';
-    if (draft.desc.length > VALIDATION.DESC_MAX_LENGTH) return `Keep the description under ${VALIDATION.DESC_MAX_LENGTH} characters`;
-    const val = parseFloat(draft.amount);
-    if (isNaN(val)) return 'Enter an amount';
-    if (val < VALIDATION.AMOUNT_MIN) return `The amount must be at least ${formatCurrency(VALIDATION.AMOUNT_MIN)}`;
-    if (val > VALIDATION.AMOUNT_MAX) return `The amount can't exceed ${formatCurrency(VALIDATION.AMOUNT_MAX)}`;
-    return null;
+    const result = validateExpenseInput(draft);
+    return result.ok ? null : result.error;
   };
 
   const rejectIfInvalid = (draft: ExpenseDraft): boolean => {
@@ -116,14 +116,12 @@ export const Dashboard: React.FC = () => {
   };
 
   const addExpense = (draft: ExpenseDraft): boolean => {
-    if (rejectIfInvalid(draft)) return false;
-    const newExpense: Expense = {
-      id: newExpenseId(),
-      desc: draft.desc.trim(),
-      amount: Math.round(parseFloat(draft.amount) * 100) / 100,
-      category: draft.category,
-      paid: false,
-    };
+    const validated = validateExpenseInput(draft);
+    if (!validated.ok) {
+      toast({ title: "Check the expense", description: validated.error, variant: "destructive" });
+      return false;
+    }
+    const newExpense = buildNewExpense(validated.value);
     updateDb({ ...data, expenses: [...data.expenses, newExpense] });
     return true;
   };
@@ -258,11 +256,12 @@ export const Dashboard: React.FC = () => {
     updateDb({ ...data, bankBalance: Math.max(0, value) });
   };
 
-  // Calculations
-  const totalExpenses = data.expenses.reduce((sum, item) => sum + item.amount, 0);
-  const savings = data.expenses.reduce((sum, e) => sum + (e.category === 'Savings' ? e.amount : 0), 0);
-  const paidAmount = data.expenses.reduce((sum, item) => sum + (item.paid ? item.amount : 0), 0);
-  const paidCount = data.expenses.filter(e => e.paid).length;
+  // Calculations (shared with inbox API via src/domain/periods.ts)
+  const summary = computePeriodSummary(selectedPeriodId, data);
+  const totalExpenses = summary.totalPlanned;
+  const savings = summary.savings;
+  const paidAmount = summary.paidAmount;
+  const paidCount = summary.paidCount;
 
   return (
     <div className="min-h-screen bg-canvas text-fg">
