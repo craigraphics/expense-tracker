@@ -6,9 +6,9 @@ import {
   type Expense,
   type ExpenseCategory,
   type PeriodData,
-} from '../types';
-import { formatCurrency } from '../utils/formatCurrency';
-import { periodDateRange, periodTitle } from '../utils/periodFormat';
+} from '../types.js';
+import { formatCurrency } from '../utils/formatCurrency.js';
+import { periodDateRange, periodTitle } from '../utils/periodFormat.js';
 
 export const MAX_EXPENSES_PER_PERIOD = 200;
 export const DEFAULT_TIMEZONE = 'America/Los_Angeles';
