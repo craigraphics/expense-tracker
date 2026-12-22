@@ -1,7 +1,7 @@
 import { cert, getApps, initializeApp } from 'firebase-admin/app';
 import { getFirestore, type Firestore } from 'firebase-admin/firestore';
-import type { PeriodData } from '../../src/types';
-import type { InboxReceipt, InboxRepository, InboxTransaction } from './inboxService';
+import type { PeriodData } from '../../src/types.js';
+import type { InboxReceipt, InboxRepository, InboxTransaction } from './inboxService.js';
 
 let cachedDb: Firestore | null = null;
 

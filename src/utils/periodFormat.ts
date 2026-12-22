@@ -1,4 +1,4 @@
-import { getPeriodId, getYearFromPeriodId } from '../types';
+import { getPeriodId, getYearFromPeriodId } from '../types.js';
 
 export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 export const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

@@ -5,7 +5,7 @@ import {
   type Expense,
   type ExpenseCategory,
   type PeriodData,
-} from '../../src/types';
+} from '../../src/types.js';
 import {
   MAX_EXPENSES_PER_PERIOD,
   buildNewExpense,
@@ -13,7 +13,7 @@ import {
   isValidExpenseCategory,
   validateExpenseInput,
   type PeriodSummaryMetrics,
-} from '../../src/domain/periods';
+} from '../../src/domain/periods.js';
 
 export interface InboxReceipt {
   source: string;

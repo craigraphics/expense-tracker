@@ -1,8 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getPeriodIdForTimezone } from '../../src/domain/periods';
-import { verifyBearerToken } from '../_lib/auth';
-import { FirestoreInboxRepository, getAdminFirestore } from '../_lib/firebaseAdmin';
-import { InboxError, InboxService } from '../_lib/inboxService';
+import { getPeriodIdForTimezone } from '../../src/domain/periods.js';
+import { verifyBearerToken } from '../_lib/auth.js';
+import { FirestoreInboxRepository, getAdminFirestore } from '../_lib/firebaseAdmin.js';
+import { InboxError, InboxService } from '../_lib/inboxService.js';
 
 const getService = (): InboxService => {
   const uid = process.env.TRACKER_USER_UID;
